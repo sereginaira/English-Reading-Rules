@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>English Reading Rules: Full Interactive Games | A0-A1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(145deg, #f0f7fc, #e2ecf5);
+      font-family: 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+      margin: 0;
+      padding: 20px;
+      color: #1a2c3e;
+    }
+    .app-container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 0.2rem;
+      color: #0a4b6e;
+    }
+    .sub {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    /* tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+      border-bottom: 3px solid #cbdbe2;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: #eef3fa;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: #1f6e9b;
+      color: white;
+    }
+    .tab-panel {
+      display: none;
+      animation: fade 0.25s;
+    }
+    .tab-panel.active-panel {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    /* 3 column layout */
+    .letter-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+    .cards-area {
+      flex: 2;
+      min-width: 280px;
+      background: white;
+      border-radius: 36px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .games-area {
+      flex: 2;
+      min-width: 320px;
+      background: white;
+      border-radius: 36px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .wordsearch-area {
+      flex: 2;
+      min-width: 320px;
+      background: white;
+      border-radius: 36px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    h3 {
+      margin: 20px 0 12px 0;
+      font-size: 1.4rem;
+      border-left: 6px solid #f5b342;
+      padding-left: 18px;
+    }
+    h3:first-of-type {
+      margin-top: 0;
+    }
+    /* flip cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 15px 0;
+    }
+    .flip-card {
+      background-color: transparent;
+      height: 170px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+      border-radius: 24px;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px;
+    }
+    .flip-card-front {
+      background: linear-gradient(135deg, #ffcf6e, #ffb347);
+      color: #2d2b1a;
+    }
+    .flip-card-back {
+      background: #2c6e8f;
+      color: white;
+      transform: rotateY(180deg);
+    }
+    .word-en {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    .sentence-sm {
+      font-size: 0.7rem;
+      margin-top: 8px;
+      background: rgba(0,0,0,0.1);
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+    .speaker-icon {
+      background: rgba(0,0,0,0.2);
+      border-radius: 30px;
+      padding: 3px 10px;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 5px;
+    }
+    /* odd one out */
+    .odd-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 15px 0;
+      justify-content: center;
+    }
+    .odd-card {
+      background: #eef2f9;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .odd-card.correct-answer {
+      background: #a5d6a5;
+      box-shadow: 0 0 0 2px #2e7d32;
+    }
+    .odd-card.wrong-selected {
+      background: #f9b5a1;
+    }
+    .odd-feedback {
+      margin-top: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+    /* quiz */
+    .quiz-question {
+      background: #f0f6fd;
+      padding: 16px;
+      border-radius: 40px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .quiz-opt {
+      background: #ecf3f9;
+      padding: 10px;
+      border-radius: 60px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .quiz-feedback {
+      text-align: center;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+    .next-quiz {
+      background: #1f6e9b;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 40px;
+      width: 100%;
+      cursor: pointer;
+    }
+    /* memory */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .mem-card {
+      background: #f3c26b;
+      aspect-ratio: 1/1;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      padding: 5px;
+      font-size: 0.9rem;
+    }
+    .mem-card.matched, .mem-card.flipped {
+      background: #9bc48a;
+    }
+    /* sentence matching game */
+    .matching-pairs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 15px 0;
+    }
+    .match-item {
+      background: #f5f0e0;
+      padding: 12px;
+      border-radius: 20px;
+      flex: 1 1 40%;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.1s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .match-item.selected {
+      background: #ffd966;
+      box-shadow: 0 0 0 2px #ff9f00;
+    }
+    .match-item.matched {
+      background: #a5d6a5;
+      text-decoration: line-through;
+      cursor: default;
+      opacity: 0.7;
+    }
+    .match-feedback {
+      margin: 10px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+    .reset-match {
+      background: #cddfea;
+      border: none;
+      border-radius: 30px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    /* word search */
+    .ws-grid-container {
+      overflow-x: auto;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      background: #fff3e0;
+      padding: 12px;
+      border-radius: 28px;
+      margin: 15px 0;
+    }
+    .ws-cell {
+      background: #faeaca;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .ws-cell.found-word {
+      background: #6fbf4c;
+      color: white;
+      box-shadow: 0 0 0 2px #2c6e2c;
+    }
+    .ws-cell.selected-highlight {
+      background: #f5a623;
+    }
+    .ws-word-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ws-word-btn {
+      background: #e2e9f2;
+      border: none;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ws-word-btn.found {
+      background: #7cb342;
+      color: white;
+      text-decoration: line-through;
+    }
+    .reset-ws {
+      background: #cddfea;
+      border: none;
+      border-radius: 30px;
+      padding: 6px 12px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 1000px) {
+      .letter-layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <h1>📖 English Reading Rules</h1>
+  <div class="sub">🎧 Flip cards + Odd one out + Quiz + Memory + Sentence match + WordSearch</div>
+  <div class="tabs" id="tabsContainer"></div>
+  <div id="panelsContainer"></div>
+  <footer>🔊 Click speaker to hear word | Flip card shows sentence translation | WordSearch: click word button or drag across letters</footer>
+</div>
+
+<script>
+  // =============== ENHANCED DATA: each letter includes sentences + Russian translations ==========
+  const lettersData = [
+    { id: "letter_A", name: "🔤 Letter A", desc: "Open [eɪ], Closed [æ], +r [ɑː], +re [eə], +ll/alk [ɔː]",
+      words: [
+        { en: "name", ru: "имя", sentence: "My name is Sam.", sentenceRu: "Меня зовут Сэм." },
+        { en: "face", ru: "лицо", sentence: "Wash your face.", sentenceRu: "Умой лицо." },
+        { en: "cake", ru: "торт", sentence: "I like cake.", sentenceRu: "Я люблю торт." },
+        { en: "lake", ru: "озеро", sentence: "The lake is blue.", sentenceRu: "Озеро голубое." },
+        { en: "cat", ru: "кот", sentence: "The cat sleeps.", sentenceRu: "Кот спит." },
+        { en: "bag", ru: "сумка", sentence: "It's my bag.", sentenceRu: "Это моя сумка." },
+        { en: "car", ru: "машина", sentence: "The car is red.", sentenceRu: "Машина красная." },
+        { en: "star", ru: "звезда", sentence: "Look at the star.", sentenceRu: "Посмотри на звезду." },
+        { en: "hare", ru: "заяц", sentence: "A hare runs fast.", sentenceRu: "Заяц быстро бегает." },
+        { en: "care", ru: "забота", sentence: "Take care.", sentenceRu: "Береги себя." },
+        { en: "ball", ru: "мяч", sentence: "I have a ball.", sentenceRu: "У меня есть мяч." },
+        { en: "tall", ru: "высокий", sentence: "He is tall.", sentenceRu: "Он высокий." }
+      ],
+      oddOneOutSets: [
+        { words: ["name", "face", "cake", "cat"], oddIndex: 3, reason: "cat has short [æ], others long [eɪ]" },
+        { words: ["car", "star", "ball", "hare"], oddIndex: 2, reason: "ball has [ɔː], others are 'ar' [ɑː] or 'are' [eə]" },
+        { words: ["bag", "cat", "tall", "lake"], oddIndex: 3, reason: "lake [eɪ] open, others closed [æ] or [ɔː]" }
+      ],
+      wsWords: ["NAME", "CAKE", "CAT", "CAR", "STAR", "HARE", "BALL", "TALL", "FACE", "LAKE"]
+    },
+    { id: "letter_E", name: "🔤 Letter E", desc: "Open [iː], Closed [e], +r [ɜː], +re [ɪə], ee/ea [iː]",
+      words: [
+        { en: "he", ru: "он", sentence: "He is my friend.", sentenceRu: "Он мой друг." },
+        { en: "she", ru: "она", sentence: "She sings well.", sentenceRu: "Она хорошо поёт." },
+        { en: "we", ru: "мы", sentence: "We play together.", sentenceRu: "Мы играем вместе." },
+        { en: "me", ru: "меня", sentence: "Give me the pen.", sentenceRu: "Дай мне ручку." },
+        { en: "pen", ru: "ручка", sentence: "My pen is blue.", sentenceRu: "Моя ручка синяя." },
+        { en: "red", ru: "красный", sentence: "The car is red.", sentenceRu: "Машина красная." },
+        { en: "her", ru: "её", sentence: "I know her.", sentenceRu: "Я знаю её." },
+        { en: "verb", ru: "глагол", sentence: "Run is a verb.", sentenceRu: "Бежать — это глагол." },
+        { en: "here", ru: "здесь", sentence: "Come here, please.", sentenceRu: "Иди сюда, пожалуйста." },
+        { en: "mere", ru: "простой", sentence: "It's a mere game.", sentenceRu: "Это простая игра." },
+        { en: "bee", ru: "пчела", sentence: "A bee can fly.", sentenceRu: "Пчела умеет летать." },
+        { en: "see", ru: "видеть", sentence: "I see you.", sentenceRu: "Я вижу тебя." }
+      ],
+      oddOneOutSets: [
+        { words: ["he", "she", "we", "pen"], oddIndex: 3, reason: "pen has short [e], others long [iː]" },
+        { words: ["red", "pen", "her", "bee"], oddIndex: 3, reason: "bee [iː], others [e]/[ɜː]" },
+        { words: ["here", "mere", "see", "verb"], oddIndex: 2, reason: "see [iː], other 'ere' [ɪə] or verb [ɜː]" }
+      ],
+      wsWords: ["HE", "SHE", "PEN", "RED", "HER", "HERE", "BEE", "SEE", "VERB", "MERE"]
+    },
+    { id: "letter_I", name: "🔤 Letter I / Y", desc: "Open [aɪ], Closed [ɪ], +r [ɜː], +re [aɪə], igh/ind [aɪ]",
+      words: [
+        { en: "like", ru: "нравиться", sentence: "I like milk.", sentenceRu: "Я люблю молоко." },
+        { en: "time", ru: "время", sentence: "It's time to go.", sentenceRu: "Время идти." },
+        { en: "bike", ru: "велосипед", sentence: "My bike is new.", sentenceRu: "Мой велосипед новый." },
+        { en: "five", ru: "пять", sentence: "I have five pens.", sentenceRu: "У меня пять ручек." },
+        { en: "big", ru: "большой", sentence: "A big dog.", sentenceRu: "Большая собака." },
+        { en: "pig", ru: "свинья", sentence: "The pig is pink.", sentenceRu: "Свинья розовая." },
+        { en: "bird", ru: "птица", sentence: "The bird flies.", sentenceRu: "Птица летает." },
+        { en: "girl", ru: "девочка", sentence: "The girl smiles.", sentenceRu: "Девочка улыбается." },
+        { en: "fire", ru: "огонь", sentence: "Fire is hot.", sentenceRu: "Огонь горячий." },
+        { en: "tire", ru: "шина", sentence: "The tire is flat.", sentenceRu: "Шина спущена." },
+        { en: "high", ru: "высокий", sentence: "The mountain is high.", sentenceRu: "Гора высокая." },
+        { en: "kind", ru: "добрый", sentence: "You are kind.", sentenceRu: "Ты добрый." }
+      ],
+      oddOneOutSets: [
+        { words: ["like", "time", "bike", "big"], oddIndex: 3, reason: "big [ɪ], others [aɪ]" },
+        { words: ["bird", "girl", "fire", "pig"], oddIndex: 3, reason: "pig [ɪ], bird/girl [ɜː], fire [aɪə]" },
+        { words: ["high", "kind", "five", "big"], oddIndex: 3, reason: "big [ɪ], others [aɪ]" }
+      ],
+      wsWords: ["LIKE", "TIME", "BIKE", "BIG", "PIG", "BIRD", "GIRL", "FIRE", "HIGH", "KIND"]
+    },
+    { id: "letter_O", name: "🔤 Letter O", desc: "Open [əʊ], Closed [ɒ], +r [ɔː], +re [ɔː], oo [uː]/[ʊ], oi/oy [ɔɪ]",
+      words: [
+        { en: "go", ru: "идти", sentence: "Let's go home.", sentenceRu: "Пойдём домой." },
+        { en: "no", ru: "нет", sentence: "No, thank you.", sentenceRu: "Нет, спасибо." },
+        { en: "rose", ru: "роза", sentence: "A red rose.", sentenceRu: "Красная роза." },
+        { en: "home", ru: "дом", sentence: "I love my home.", sentenceRu: "Я люблю свой дом." },
+        { en: "dog", ru: "собака", sentence: "The dog barks.", sentenceRu: "Собака лает." },
+        { en: "frog", ru: "лягушка", sentence: "Frog jumps.", sentenceRu: "Лягушка прыгает." },
+        { en: "sport", ru: "спорт", sentence: "Sport is fun.", sentenceRu: "Спорт это весело." },
+        { en: "horse", ru: "лошадь", sentence: "The horse runs.", sentenceRu: "Лошадь бежит." },
+        { en: "more", ru: "больше", sentence: "I want more.", sentenceRu: "Я хочу больше." },
+        { en: "store", ru: "магазин", sentence: "Go to the store.", sentenceRu: "Иди в магазин." },
+        { en: "book", ru: "книга", sentence: "Read a book.", sentenceRu: "Читай книгу." },
+        { en: "moon", ru: "луна", sentence: "Moon is bright.", sentenceRu: "Луна яркая." },
+        { en: "boy", ru: "мальчик", sentence: "A boy plays.", sentenceRu: "Мальчик играет." },
+        { en: "toy", ru: "игрушка", sentence: "My toy is nice.", sentenceRu: "Моя игрушка хорошая." }
+      ],
+      oddOneOutSets: [
+        { words: ["go", "no", "rose", "dog"], oddIndex: 3, reason: "dog [ɒ], others [əʊ]" },
+        { words: ["sport", "horse", "book", "more"], oddIndex: 2, reason: "book [ʊ], others [ɔː]" },
+        { words: ["moon", "boy", "toy", "book"], oddIndex: 3, reason: "book [ʊ], moon [uː], boy/toy [ɔɪ]" }
+      ],
+      wsWords: ["GO", "ROSE", "DOG", "FROG", "SPORT", "HORSE", "MORE", "BOOK", "MOON", "BOY"]
+    },
+    { id: "letter_U", name: "🔤 Letter U", desc: "Open [juː], Closed [ʌ], +r [ɜː], +re [ʊə], put/bull [ʊ]",
+      words: [
+        { en: "use", ru: "использовать", sentence: "Use your pen.", sentenceRu: "Используй ручку." },
+        { en: "cute", ru: "милый", sentence: "What a cute cat.", sentenceRu: "Какой милый кот." },
+        { en: "music", ru: "музыка", sentence: "I like music.", sentenceRu: "Я люблю музыку." },
+        { en: "tube", ru: "труба", sentence: "A tube of paint.", sentenceRu: "Тюбик краски." },
+        { en: "sun", ru: "солнце", sentence: "The sun shines.", sentenceRu: "Солнце светит." },
+        { en: "cup", ru: "чашка", sentence: "A cup of tea.", sentenceRu: "Чашка чая." },
+        { en: "nurse", ru: "медсестра", sentence: "The nurse helps.", sentenceRu: "Медсестра помогает." },
+        { en: "fur", ru: "мех", sentence: "Soft fur.", sentenceRu: "Мягкий мех." },
+        { en: "cure", ru: "лечение", sentence: "Find a cure.", sentenceRu: "Найди лечение." },
+        { en: "pure", ru: "чистый", sentence: "Pure water.", sentenceRu: "Чистая вода." },
+        { en: "put", ru: "класть", sentence: "Put it down.", sentenceRu: "Положи это." },
+        { en: "bull", ru: "бык", sentence: "The bull is strong.", sentenceRu: "Бык сильный." }
+      ],
+      oddOneOutSets: [
+        { words: ["use", "cute", "music", "sun"], oddIndex: 3, reason: "sun [ʌ], others [juː]" },
+        { words: ["nurse", "fur", "cup", "cure"], oddIndex: 2, reason: "cup [ʌ], nurse/fur [ɜː], cure [ʊə]" },
+        { words: ["put", "bull", "cute", "sun"], oddIndex: 2, reason: "cute [juː], others [ʊ]/[ʌ]" }
+      ],
+      wsWords: ["USE", "CUTE", "MUSIC", "SUN", "CUP", "NURSE", "FUR", "CURE", "PUT", "BULL"]
+    },
+    { id: "consonants_soft", name: "🎤 C / G / silent", desc: "Soft C [s] before e,i,y; soft G [dʒ]; silent kn, wr",
+      words: [
+        { en: "nice", ru: "хороший", sentence: "You are nice.", sentenceRu: "Ты хороший." },
+        { en: "city", ru: "город", sentence: "Big city.", sentenceRu: "Большой город." },
+        { en: "face", ru: "лицо", sentence: "Clean your face.", sentenceRu: "Очисти лицо." },
+        { en: "cinema", ru: "кино", sentence: "Go to cinema.", sentenceRu: "Иди в кино." },
+        { en: "giraffe", ru: "жираф", sentence: "Giraffe is tall.", sentenceRu: "Жираф высокий." },
+        { en: "page", ru: "страница", sentence: "Turn the page.", sentenceRu: "Переверни страницу." },
+        { en: "gem", ru: "драгоценность", sentence: "A shiny gem.", sentenceRu: "Блестящий самоцвет." },
+        { en: "give", ru: "давать", sentence: "Give me a book.", sentenceRu: "Дай мне книгу." },
+        { en: "live", ru: "жить", sentence: "I live here.", sentenceRu: "Я живу здесь." },
+        { en: "have", ru: "иметь", sentence: "I have a dog.", sentenceRu: "У меня есть собака." },
+        { en: "know", ru: "знать", sentence: "I know you.", sentenceRu: "Я знаю тебя." },
+        { en: "write", ru: "писать", sentence: "Write a word.", sentenceRu: "Напиши слово." }
+      ],
+      oddOneOutSets: [
+        { words: ["nice", "city", "face", "giraffe"], oddIndex: 3, reason: "giraffe soft G, others soft C [s]" },
+        { words: ["give", "live", "page", "cinema"], oddIndex: 2, reason: "page [dʒ], give/live [g]/[v] different" },
+        { words: ["know", "write", "nice", "gem"], oddIndex: 2, reason: "nice/gem soft consonant, know/write silent letters" }
+      ],
+      wsWords: ["NICE", "CITY", "FACE", "GIRAFFE", "PAGE", "GIVE", "LIVE", "HAVE", "KNOW", "WRITE"]
+    }
+  ];
+
+  // Helper speech
+  function speakWord(word) {
+    if (!window.speechSynthesis) return;
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.85;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // ---------- FLIP CARDS with sentence translation on back ----------
+  function renderFlipCards(container, wordsArr) {
+    let html = `<div class="cards-grid">`;
+    wordsArr.forEach(w => {
+      html += `<div class="flip-card"><div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="word-en">${w.en}</div>
+          <div class="sentence-sm">📖 ${w.sentence}</div>
+          <div class="speaker-icon" data-word="${w.en}">🔊 speak</div>
+        </div>
+        <div class="flip-card-back">
+          <div class="translation">📖 ${w.ru}</div>
+          <div class="sentence-sm">📌 ${w.sentenceRu}</div>
+        </div>
+      </div></div>`;
+    });
+    html += `</div><p style="font-size:0.7rem;">✨ Tap card to flip | 🔊 listen</p>`;
+    container.innerHTML = html;
+    document.querySelectorAll('.speaker-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakWord(icon.dataset.word);
+      });
+    });
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.classList.contains('speaker-icon')) return;
+        card.classList.toggle('flipped');
+      });
+    });
+  }
+
+  // ---------- ODD ONE OUT (3 same rule, 1 different) ----------
+  function renderOddOneOut(container, oddSets) {
+    const randomSet = oddSets[Math.floor(Math.random() * oddSets.length)];
+    const wordsList = randomSet.words;
+    const correctIdx = randomSet.oddIndex;
+    let answered = false;
+    function build() {
+      let html = `<div class="odd-group">`;
+      wordsList.forEach((word, idx) => {
+        html += `<div class="odd-card" data-idx="${idx}">${word}</div>`;
+      });
+      html += `</div><div class="odd-feedback" id="odd-fb"></div>
+               <button class="next-odd" style="background:#e2e9f2; border:none; border-radius:30px; padding:6px 12px;">🔄 New set</button>`;
+      container.innerHTML = html;
+      const fbDiv = container.querySelector('.odd-feedback');
+      document.querySelectorAll('.odd-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (answered) return;
+          const idx = parseInt(card.dataset.idx);
+          if (idx === correctIdx) {
+            fbDiv.innerHTML = `✅ Correct! "${wordsList[idx]}" is the odd one (different reading rule).`;
+            fbDiv.style.color = "#2e7d32";
+            card.classList.add('correct-answer');
+            answered = true;
+          } else {
+            fbDiv.innerHTML = `❌ Wrong. "${wordsList[idx]}" follows the same rule as others. Try again.`;
+            fbDiv.style.color = "#c62828";
+            card.classList.add('wrong-selected');
+            setTimeout(() => card.classList.remove('wrong-selected'), 500);
+          }
+        });
+      });
+      const nextBtn = container.querySelector('.next-odd');
+      nextBtn.addEventListener('click', () => {
+        renderOddOneOut(container, oddSets);
+      });
+    }
+    build();
+  }
+
+  // ---------- QUIZ (all words without repetition) ----------
+  function initQuiz(container, wordsArr, ruleId) {
+    let remaining = [...wordsArr];
+    let current = null;
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function nextQuestion() {
+      if (remaining.length === 0) {
+        container.innerHTML = `<div class="quiz-feedback" style="color:green;">🎉 Great! You've mastered all words! 🎉</div><button class="next-quiz" id="restartQuiz-${ruleId}">Restart Quiz</button>`;
+        const restart = document.getElementById(`restartQuiz-${ruleId}`);
+        if (restart) restart.addEventListener('click', () => { remaining = shuffleArray([...wordsArr]); nextQuestion(); });
+        return;
+      }
+      const randIndex = Math.floor(Math.random() * remaining.length);
+      current = remaining[randIndex];
+      const otherRu = wordsArr.filter(w => w.en !== current.en).map(w => w.ru);
+      const distinctOthers = [...new Set(otherRu)].slice(0,2);
+      let options = [current.ru, ...distinctOthers];
+      if (options.length < 2) options.push("другой");
+      options = shuffleArray(options);
+      let html = `<div class="quiz-question">❓ ${current.en}</div><div class="quiz-options">`;
+      options.forEach(opt => {
+        html += `<div class="quiz-opt" data-trans="${opt}">${opt}</div>`;
+      });
+      html += `</div><div class="quiz-feedback" id="fb-${ruleId}"></div><button class="next-quiz" id="nextQuiz-${ruleId}">➡️ Next word</button>`;
+      container.innerHTML = html;
+      document.querySelectorAll('.quiz-opt').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const selected = el.dataset.trans;
+          const fb = document.getElementById(`fb-${ruleId}`);
+          if (selected === current.ru) {
+            fb.innerHTML = '✅ Correct!';
+            fb.style.color = "#2e7d32";
+            remaining = remaining.filter(w => w.en !== current.en);
+            document.querySelectorAll('.quiz-opt').forEach(btn => btn.style.pointerEvents = 'none');
+          } else {
+            fb.innerHTML = `❌ Wrong. "${current.en}" means "${current.ru}". Try again.`;
+            fb.style.color = "#c62828";
+          }
+        });
+      });
+      const nextBtn = document.getElementById(`nextQuiz-${ruleId}`);
+      if (nextBtn) nextBtn.onclick = () => nextQuestion();
+    }
+    nextQuestion();
+  }
+
+  // Memory match (word - translation)
+  function initMemory(container, wordsArr) {
+    const pairs = wordsArr.slice(0, 8);
+    let cards = [];
+    pairs.forEach((pair, i) => {
+      cards.push({ id: i*2, type: 'en', text: pair.en, matchId: i });
+      cards.push({ id: i*2+1, type: 'ru', text: pair.ru, matchId: i });
+    });
+    cards = cards.sort(() => Math.random() - 0.5);
+    let flipped = [], locked = false, matched = new Array(cards.length).fill(false);
+    function render() {
+      let html = `<div class="memory-grid">`;
+      cards.forEach((card, idx) => {
+        let display = '', addClass = '';
+        if (matched[idx]) { display = '✓'; addClass = 'matched'; }
+        else if (flipped.includes(idx)) { display = card.text; addClass = 'flipped'; }
+        else { display = '?'; addClass = ''; }
+        html += `<div class="mem-card ${addClass}" data-idx="${idx}">${display}</div>`;
+      });
+      html += `</div><button class="reset-mem" style="background:#ddd; border-radius:30px; border:none; padding:6px;">🔄 New Game</button>`;
+      container.innerHTML = html;
+      document.querySelectorAll('.mem-card').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (locked) return;
+          const idx = parseInt(el.dataset.idx);
+          if (matched[idx] || flipped.includes(idx)) return;
+          flipped.push(idx);
+          if (flipped.length === 2) {
+            locked = true;
+            const a = cards[flipped[0]], b = cards[flipped[1]];
+            if (a.matchId === b.matchId) {
+              matched[flipped[0]] = true; matched[flipped[1]] = true;
+              flipped = []; locked = false; render();
+            } else {
+              setTimeout(() => { flipped = []; locked = false; render(); }, 800);
+            }
+          }
+          render();
+        });
+      });
+      const reset = container.querySelector('.reset-mem');
+      if (reset) reset.onclick = () => initMemory(container, wordsArr);
+    }
+    render();
+  }
+
+  // ---------- MATCH SENTENCE WITH TRANSLATION ----------
+  function initMatchSentence(container, wordsArr) {
+    let items = [];
+    wordsArr.forEach((word, idx) => {
+      items.push({ id: `sent-${idx}`, type: 'en', text: word.sentence, matchId: idx });
+      items.push({ id: `trans-${idx}`, type: 'ru', text: word.sentenceRu, matchId: idx });
+    });
+    items = items.sort(() => Math.random() - 0.5);
+    let selected = null;
+    let matchedIds = [];
+    function renderMatch() {
+      let html = `<div class="matching-pairs">`;
+      items.forEach(item => {
+        const isMatched = matchedIds.includes(item.matchId);
+        const isSelected = (selected && selected.id === item.id);
+        html += `<div class="match-item ${isMatched ? 'matched' : ''} ${isSelected ? 'selected' : ''}" data-id="${item.id}" data-match="${item.matchId}" data-type="${item.type}">${item.text}</div>`;
+      });
+      html += `</div><div class="match-feedback" id="match-fb"></div><button class="reset-match">🔄 New Match Game</button>`;
+      container.innerHTML = html;
+      document.querySelectorAll('.match-item').forEach(el => {
+        if (el.classList.contains('matched')) return;
+        el.addEventListener('click', () => {
+          const matchId = parseInt(el.dataset.match);
+          const itemId = el.dataset.id;
+          const fb = document.getElementById('match-fb');
+          if (selected === null) {
+            selected = { id: itemId, matchId: matchId, element: el };
+            el.classList.add('selected');
+          } else {
+            if (selected.matchId === matchId && selected.id !== itemId) {
+              matchedIds.push(matchId);
+              fb.innerHTML = "✅ Pair matched!";
+              fb.style.color = "#2e7d32";
+              selected = null;
+              renderMatch();
+            } else {
+              fb.innerHTML = "❌ Not a match. Try again!";
+              fb.style.color = "#c62828";
+              if (selected.element) selected.element.classList.remove('selected');
+              selected = null;
+              renderMatch();
+            }
+          }
+        });
+      });
+      const resetBtn = container.querySelector('.reset-match');
+      if (resetBtn) resetBtn.onclick = () => initMatchSentence(container, wordsArr);
+    }
+    renderMatch();
+  }
+
+  // ---------- WORD SEARCH (with clickable word buttons & drag) ----------
+  let wsState = {};
+  function buildWordSearch(container, wordList, ruleId) {
+    const size = 12;
+    const wordsUpper = [...new Set(wordList.map(w => w.toUpperCase()))];
+    let grid = Array(size).fill().map(() => Array(size).fill(''));
+    let placed = [];
+    const dirs = [[0,1],[1,0]];
+    for (let w of wordsUpper) {
+      let placedFlag = false;
+      for (let att=0; att<300 && !placedFlag; att++) {
+        const dir = dirs[Math.floor(Math.random()*2)];
+        let row = Math.floor(Math.random()*size);
+        let col = Math.floor(Math.random()*size);
+        if (dir[0]===0 && col + w.length > size) continue;
+        if (dir[1]===0 && row + w.length > size) continue;
+        let positions = [], ok = true;
+        for (let i=0;i<w.length;i++) {
+          const r = row + dir[0]*i;
+          const c = col + dir[1]*i;
+          if (grid[r][c] !== '' && grid[r][c] !== w[i]) { ok=false; break; }
+          positions.push([r,c]);
+        }
+        if (ok) {
+          positions.forEach(([r,c], idx) => { grid[r][c] = w[idx]; });
+          placed.push({ word: w, positions });
+          placedFlag=true;
+        }
+      }
+      if (!placedFlag) {
+        for(let r=0;r<size && !placedFlag;r++){
+          for(let c=0;c<=size-w.length;c++){
+            let conflict=false, posTmp=[];
+            for(let i=0;i<w.length;i++){
+              if(grid[r][c+i] !== '' && grid[r][c+i]!== w[i]) {conflict=true;break;}
+              posTmp.push([r,c+i]);
+            }
+            if(!conflict){
+              posTmp.forEach(([rr,cc],idx)=>{ grid[rr][cc]=w[idx]; });
+              placed.push({word:w, positions:posTmp});
+              placedFlag=true; break;
+            }
+          }
+        }
+      }
+    }
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for(let i=0;i<size;i++) for(let j=0;j<size;j++) if(grid[i][j]==='') grid[i][j]=letters[Math.floor(Math.random()*letters.length)];
+    wsState[ruleId] = { grid, placedWords: placed, foundWords: [] };
+    renderWordSearchUI(container, ruleId);
+  }
+  function renderWordSearchUI(container, ruleId) {
+    const state = wsState[ruleId];
+    if (!state) return;
+    const { grid, placedWords, foundWords } = state;
+    let html = `<div class="ws-grid-container"><div class="ws-grid" id="ws-grid-${ruleId}">`;
+    for(let i=0;i<12;i++){
+      for(let j=0;j<12;j++){
+        const isFound = foundWords.some(fw => placedWords.some(p => p.word === fw && p.positions.some(([r,c]) => r===i && c===j)));
+        html += `<div class="ws-cell ${isFound ? 'found-word' : ''}" data-row="${i}" data-col="${j}">${grid[i][j]}</div>`;
+      }
+    }
+    html += `</div></div><div class="ws-word-buttons">`;
+    placedWords.forEach(pw => {
+      const isFound = foundWords.includes(pw.word);
+      html += `<button class="ws-word-btn ${isFound ? 'found' : ''}" data-word="${pw.word}">${pw.word}</button>`;
+    });
+    html += `<button class="reset-ws" id="reset-ws-${ruleId}">🧹 Reset WordSearch</button><p><small>✨ Click any word button to highlight it in grid. Drag across letters also works.</small></p>`;
+    container.innerHTML = html;
+    // attach word button clicks
+    document.querySelectorAll('.ws-word-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const word = btn.dataset.word;
+        if (!state.foundWords.includes(word)) {
+          state.foundWords.push(word);
+          renderWordSearchUI(container, ruleId);
+        }
+      });
+    });
+    const resetBtn = document.getElementById(`reset-ws-${ruleId}`);
+    if(resetBtn) resetBtn.onclick = () => { state.foundWords = []; renderWordSearchUI(container, ruleId); };
+    // drag selection
+    attachWSDrag(ruleId);
+  }
+  function attachWSDrag(ruleId) {
+    const gridDiv = document.getElementById(`ws-grid-${ruleId}`);
+    if(!gridDiv) return;
+    let cells = Array.from(gridDiv.querySelectorAll('.ws-cell'));
+    let start = null, selecting = false;
+    const clearTemp = () => cells.forEach(c => c.classList.remove('selected-highlight'));
+    const trySelect = (r1,c1,r2,c2) => {
+      let positions = [];
+      if(r1===r2) for(let c=Math.min(c1,c2); c<=Math.max(c1,c2); c++) positions.push([r1,c]);
+      else if(c1===c2) for(let r=Math.min(r1,r2); r<=Math.max(r1,r2); r++) positions.push([r,c1]);
+      else return false;
+      let word = positions.map(([r,c]) => wsState[ruleId].grid[r][c]).join('');
+      const found = wsState[ruleId].placedWords.find(p => p.word === word);
+      if(found && !wsState[ruleId].foundWords.includes(word)) {
+        wsState[ruleId].foundWords.push(word);
+        renderWordSearchUI(document.getElementById(`ws-${ruleId}`), ruleId);
+        return true;
+      }
+      return false;
+    };
+    const onMouseDown = (e) => {
+      const cell = e.target.closest('.ws-cell');
+      if(!cell) return;
+      start = { row: parseInt(cell.dataset.row), col: parseInt(cell.dataset.col) };
+      selecting = true;
+      clearTemp();
+      cell.classList.add('selected-highlight');
+    };
+    const onMouseOver = (e) => {
+      if(!selecting) return;
+      const cell = e.target.closest('.ws-cell');
+      if(!cell) return;
+      const row=parseInt(cell.dataset.row), col=parseInt(cell.dataset.col);
+      clearTemp();
+      if(start){
+        if(start.row===row) for(let c=Math.min(start.col,col); c<=Math.max(start.col,col); c++) cells.find(cell=>cell.dataset.row==start.row && cell.dataset.col==c)?.classList.add('selected-highlight');
+        else if(start.col===col) for(let r=Math.min(start.row,row); r<=Math.max(start.row,row); r++) cells.find(cell=>cell.dataset.row==r && cell.dataset.col==start.col)?.classList.add('selected-highlight');
+      }
+    };
+    const onMouseUp = (e) => {
+      if(!selecting) { clearTemp(); return; }
+      const cell = e.target.closest('.ws-cell');
+      if(cell && start){
+        const endRow=parseInt(cell.dataset.row), endCol=parseInt(cell.dataset.col);
+        trySelect(start.row, start.col, endRow, endCol);
+      }
+      selecting=false; start=null; clearTemp();
+    };
+    cells.forEach(c => { c.addEventListener('mousedown', onMouseDown); c.addEventListener('mouseover', onMouseOver); });
+    document.addEventListener('mouseup', onMouseUp);
+  }
+
+  // ---------- BUILD UI ----------
+  function buildTabs() {
+    const tabsDiv = document.getElementById('tabsContainer');
+    const panelsDiv = document.getElementById('panelsContainer');
+    tabsDiv.innerHTML = ''; panelsDiv.innerHTML = '';
+    lettersData.forEach((letter, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn';
+      if(idx===0) btn.classList.add('active');
+      btn.textContent = letter.name;
+      btn.dataset.id = letter.id;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active-panel'));
+        document.getElementById(`panel-${letter.id}`).classList.add('active-panel');
+        refreshLetter(letter.id);
+      });
+      tabsDiv.appendChild(btn);
+      const panel = document.createElement('div');
+      panel.className = 'tab-panel';
+      if(idx===0) panel.classList.add('active-panel');
+      panel.id = `panel-${letter.id}`;
+      panel.innerHTML = `<div class="letter-layout">
+        <div class="cards-area"><h3>📖 ${letter.name} · ${letter.desc}</h3><div id="flip-${letter.id}"></div></div>
+        <div class="games-area"><h3>🎲 Odd One Out</h3><div id="odd-${letter.id}"></div><h3>📝 Quiz (all words)</h3><div id="quiz-${letter.id}"></div><h3>🧠 Memory</h3><div id="memory-${letter.id}"></div><h3>🔗 Match Sentence</h3><div id="match-${letter.id}"></div></div>
+        <div class="wordsearch-area"><h3>🔍 WordSearch</h3><div id="ws-${letter.id}"></div></div>
+      </div>`;
+      panelsDiv.appendChild(panel);
+    });
+    lettersData.forEach(l => refreshLetter(l.id));
+  }
+  function refreshLetter(letterId) {
+    const letter = lettersData.find(l=>l.id===letterId);
+    if(!letter) return;
+    renderFlipCards(document.getElementById(`flip-${letterId}`), letter.words);
+    renderOddOneOut(document.getElementById(`odd-${letterId}`), letter.oddOneOutSets);
+    initQuiz(document.getElementById(`quiz-${letterId}`), letter.words, letterId);
+    initMemory(document.getElementById(`memory-${letterId}`), letter.words);
+    initMatchSentence(document.getElementById(`match-${letterId}`), letter.words);
+    buildWordSearch(document.getElementById(`ws-${letterId}`), letter.wsWords, letterId);
+  }
+  buildTabs();
+</script>
+</body>
+</html>
